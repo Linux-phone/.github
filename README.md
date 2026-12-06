@@ -50,7 +50,7 @@ and were not re-tested here.
 | [pmaports](https://codeberg.org/LinuxPhone/pmaports/src/branch/fajita), branch `fajita` | the kernel (`sdm845-next` 7.4 + patches), the device package and all extra packages (`temp/`) |
 | [linux-phone-patches](https://codeberg.org/LinuxPhone/linux-phone-patches) | kernel patches, package sources, install scripts |
 | [fingerprint-spot](https://codeberg.org/LinuxPhone/fingerprint-spot) | lights the in-display sensor for fprintd, lock screen included |
-| [oneplus-6t-tee-fde](https://codeberg.org/LinuxPhone/oneplus-6t-tee-fde) | TEE disk unlock: details and keymaster protocol |
+| [fajita-tee-fde](https://codeberg.org/LinuxPhone/fajita-tee-fde) | TEE disk unlock: details and keymaster protocol |
 | [julesjux/waydroid](https://github.com/julesjux/waydroid/tree/appsupport-bridge), branch `appsupport-bridge` | Waydroid with the companion app |
 
 ## Installation
@@ -126,7 +126,7 @@ sensor lights up green under your finger.
 The disk then opens at boot without the passphrase, with a key only this
 phone's TEE can produce. It binds the disk to the phone; it does not protect a
 stolen phone. Your passphrase keeps working as a fallback. Details:
-[oneplus-6t-tee-fde](https://codeberg.org/LinuxPhone/oneplus-6t-tee-fde).
+[fajita-tee-fde](https://codeberg.org/LinuxPhone/fajita-tee-fde).
 
 ```sh
 sudo dd if=/dev/disk/by-partlabel/keymaster_a of=/lib/firmware/keymaster64.mbn
