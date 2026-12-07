@@ -1,16 +1,11 @@
 # LinuxPhone
 
-postmarketOS (Nura) on the **OnePlus 6T** (`oneplus-fajita`, SDM845) with
-Plasma Mobile and the `sdm845-next` kernel, plus what the stock port lacks: the
+[Nura](https://nura.eco/) on the **OnePlus 6T** (`oneplus-fajita`) with
+Plasma Mobile and the [sdm845-next](https://codeberg.org/sdm845/linux) kernel, with additional features : the
 in-display fingerprint reader, disk unlock through the phone's TEE, deep sleep,
 and Waydroid with desktop-integration features.
 
 ## Hardware status
-
-✅ works · 🟡 partial · ❌ does not work · ✨ added or fixed by this project
-
-Rows without ✨ come from the [postmarketOS wiki](https://wiki.postmarketos.org/wiki/OnePlus_6T_(oneplus-fajita))
-and were not re-tested here.
 
 | Area | Feature | Status | Notes |
 |---|---|---|---|
@@ -20,22 +15,22 @@ and were not re-tested here.
 | | Battery | ✅ | |
 | | Screen | ✅ | |
 | | Touchscreen | ✅ | |
-| | Deep sleep | ✅ ✨ | ≈ 7 mA overnight in airplane mode |
+| | Deep sleep | ✅ | ≈ 7 mA overnight in airplane mode |
 | Multimedia | 3D acceleration | ✅ | |
 | | Audio | ✅ | |
-| | Camera | 🟡 | |
+| | Camera | ⚠️ | |
 | | Camera flash | ✅ | |
 | Connectivity | Wi-Fi | ✅ | |
 | | Bluetooth | ✅ | |
-| | GPS | 🟡 | |
-| | NFC | 🟡 | |
-| Modem | Calls | 🟡 | |
+| | GPS | ⚠️ | |
+| | NFC | ⚠️ | |
+| Modem | Calls | ⚠️ | |
 | | SMS | ✅ | |
 | | Mobile data | ✅ | |
-| Security | Full-disk encryption | ✅ ✨ | passphrase, or unlocked automatically by the TEE |
-| | Fingerprint | ✅ ✨ | enroll, verify, unlock the lock screen |
-| Miscellaneous | USB OTG | 🟡 | |
-| | Waydroid | ✅ ✨ | runs on kernel 7.4; media controls, shared folders, network |
+| Security | Full-disk encryption | ✅ | passphrase, or unlocked automatically by the TEE |
+| | Fingerprint | ✅ | enroll, verify, unlock the lock screen |
+| Miscellaneous | USB OTG | ⚠️ | |
+| | Waydroid | ✅ | runs on kernel 7.4; media controls, shared folders, network |
 | Sensors | Accelerometer | ✅ | |
 | | Magnetometer | ✅ | |
 | | Ambient light | ✅ | |
@@ -51,13 +46,13 @@ and were not re-tested here.
 | [linux-phone-patches](https://codeberg.org/LinuxPhone/linux-phone-patches) | kernel patches, package sources, install scripts |
 | [fingerprint-spot](https://codeberg.org/LinuxPhone/fingerprint-spot) | lights the in-display sensor for fprintd, lock screen included |
 | [fajita-tee-fde](https://codeberg.org/LinuxPhone/fajita-tee-fde) | TEE disk unlock: details and keymaster protocol |
-| [julesjux/waydroid](https://github.com/julesjux/waydroid/tree/appsupport-bridge), branch `appsupport-bridge` | Waydroid with the companion app |
+| [waydroid-next](https://codeberg.org/LinuxPhone/waydroid-next) | Waydroid with the companion app |
 
 ## Installation
 
 You need a PC with [pmbootstrap](https://wiki.postmarketos.org/wiki/Pmbootstrap)
 and a phone with an **unlocked bootloader** (see the
-[OnePlus 6T wiki page](https://wiki.postmarketos.org/wiki/OnePlus_6T_(oneplus-fajita))).
+[OnePlus 6T wiki page](https://wiki.nura.eco/wiki/OnePlus_6T_(oneplus-fajita)).
 Installing **erases the phone**.
 
 ### 1. Use the LinuxPhone pmaports
@@ -84,7 +79,7 @@ in, then:
 pmbootstrap install --fde --add xwayland,bindfs,fprintd,qseecom-supplicant,km-tools,initramfs-tee-unlock,libfprint,fingerprint-spot
 pmbootstrap flasher flash_rootfs
 pmbootstrap flasher flash_kernel
-fastboot reboot
+pmbootstrap chroot fastboot reboot
 ```
 
 The phone asks for the disk passphrase you chose, then starts Plasma Mobile.
@@ -159,25 +154,10 @@ reachable over SSH (default: USB cable, `user@172.16.42.1`).
 git clone https://codeberg.org/LinuxPhone/linux-phone-patches.git
 cd linux-phone-patches
 git clone -b appsupport-bridge https://github.com/julesjux/waydroid.git waydroid
-dev/deploy-pmos.sh user@172.16.42.1 download    # the phone downloads Android (≈ 1 GB)
+dev/deploy-pmos.sh user@172.16.42.1 download
 ```
 
 Then on the phone, as your user: `waydroid session start`.
-
-## Known issues
-
-- **Never run `apk upgrade -a`**: it replaces the LinuxPhone packages with the
-  repository's versions (older kernel, stock libfprint). Plain `apk upgrade` is
-  fine.
-- **Power and volume keys dead after a Plasma update**: run
-  `sudo setcap -r /usr/sbin/kwin_wayland` and reboot (until the fix lands in
-  pmaports).
-- **Keep `xwayland` installed**: without it, KDE daemons and PulseAudio hang
-  (dead volume keys, higher battery drain in sleep).
-- **An open SSH session prevents sleep.**
-- **The kernel only loads its own modules**: always install a new kernel as a
-  package (`pmbootstrap sideload` or install), never with `fastboot boot` alone.
-- The fingerprint spot is drawn slightly too high and to the left.
 
 ## Credits
 
